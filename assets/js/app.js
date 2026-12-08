@@ -570,7 +570,8 @@
             <article class="team-profile primary-profile">
               <div class="team-avatar photo-avatar"><img src="assets/images/team/dr-raoof-malayil.png" alt="Dr. Raoof Malayil, Clinic Lead at Dermis Aesthetics"></div>
               <h3>Dr. Raoof Malayil</h3>
-              <p>Consultant dermatologist</p>
+              <p>${escapeHtml(data.doctor.qualification)}<br>${escapeHtml(data.doctor.additionalQualification)}</p>
+              <p>Reg. No: ${escapeHtml(data.doctor.registrationNumber)}</p>
             </article>
           </div></section>
 

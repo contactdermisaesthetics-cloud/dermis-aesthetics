@@ -34,7 +34,9 @@ window.DERMIS_SITE = {
 
   doctor: {
     name: "Raoof Malayil",
-    qualification: "Clinic Lead",
+    qualification: "MBBS, Fellow, Clinical Cosmetology (COCTRASI)",
+    additionalQualification: "Associate Fellow in Diagnostic, Hair Restoration and Operative Cosmetology & Trichology (COCTRASI)",
+    registrationNumber: "48385",
     bio: "Our clinic lead guides aesthetic skin and hair care with a patient-first approach, focusing on clear assessment, comfort and appropriate treatment planning."
   },
 

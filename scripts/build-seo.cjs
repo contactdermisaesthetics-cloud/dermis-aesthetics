@@ -33,7 +33,7 @@ for (const [page, [file,title,description]] of Object.entries(config)) {
  const meta = `\n  <!-- SEO META START -->\n  <link rel="canonical" href="${url}">\n  <meta name="robots" content="index,follow,max-image-preview:large">\n  <meta property="og:type" content="website">\n  <meta property="og:site_name" content="Dermis Aesthetics">\n  <meta property="og:title" content="${escape(title)}">\n  <meta property="og:description" content="${escape(description)}">\n  <meta property="og:url" content="${url}">\n  <meta property="og:image" content="${origin}/logo.png">\n  <meta name="twitter:card" content="summary">\n  <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}</script>\n  <!-- SEO META END -->\n`;
  html = html.replace('</head>',meta+'</head>');
  html = html.replace(/<div id="site-root">[\s\S]*?<\/div>\s*(?=<script src="assets\/js\/site-data)/,`<div id="site-root">${container.innerHTML}</div>\n  `);
- html = html.replace(/site-data.js\?v=\d+/g,'site-data.js?v=270').replace(/app.js\?v=\d+/g,'app.js?v=282');
+ html = html.replace(/site-data.js\?v=\d+/g,'site-data.js?v=271').replace(/app.js\?v=\d+/g,'app.js?v=283');
  if (!html.includes('<main') || !html.includes('<h1')) throw Error('Missing content: '+file);
  fs.writeFileSync(path.join(root,file),html.replace(/[ \t]+$/gm, "").trimEnd()+"\n");
  console.log('Built '+file);
