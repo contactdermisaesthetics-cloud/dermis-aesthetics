@@ -471,7 +471,7 @@
             </div>
             <div class="hero-trust-row" aria-label="Dermis Aesthetics trust highlights">
               <span>Skin, hair and laser clinic</span>
-              <span>Chemmad, Malappuram</span>
+              <span>${escapeHtml(data.clinic.address)}, ${escapeHtml(data.clinic.location)}</span>
 
             </div>
           </div>
@@ -515,13 +515,13 @@
       <main>
         <section class="section about-choice-hero" aria-label="About Dermis Aesthetics">
           <div class="about-choice-media reveal-on-load">
-            <img src="assets/images/showcase/confident-glow-face.png" alt="Healthy glowing skin care at Dermis Aesthetics in Chemmad" loading="eager">
+            <img src="assets/images/showcase/confident-glow-face.png" alt="Healthy glowing skin care at Dermis Aesthetics, ${escapeHtml(data.clinic.address)}, ${escapeHtml(data.clinic.location)}" loading="eager">
           </div>
           <div class="about-choice-copy reveal-on-load">
             <p class="eyebrow">About the clinic</p>
             <article class="about-story-block">
               <h1>Why <em>Dermis Aesthetics?</em></h1>
-              <p>Dermis Aesthetics is a skin, hair, laser and aesthetic clinic in Chemmad, Malappuram, focused on thoughtful assessment, comfortable care and treatment planning that feels personal to each patient.</p>
+              <p>Dermis Aesthetics is a skin, hair, laser and aesthetic clinic at ${escapeHtml(data.clinic.address)}, ${escapeHtml(data.clinic.location)}, focused on thoughtful assessment, comfortable care and treatment planning that feels personal to each patient.</p>
               <p>We care for concerns such as acne, pigmentation, hair fall, dandruff, tanning, acne marks, open pores, dull skin, unwanted hair and aesthetic needs after understanding your concern, history and clinical context.</p>
             </article>
             <article class="about-story-block">
@@ -610,7 +610,7 @@
       </main>
     `,    treatments: () => html`
       <main>
-        <section class="section treatment-list">${treatmentCards()}</section>
+        <section class="section page-hero"><h1>Skin, hair and laser treatments in Chemmad</h1><p>Explore care options at Dermis Aesthetics. Your consultation determines which treatments are suitable for your concerns.</p></section><section class="section treatment-list">${treatmentCards()}</section>
       </main>
     `,
 
@@ -735,6 +735,7 @@
     },
     qa: () => html`
       <main>
+        <section class="section page-hero"><h1>Clinic and treatment questions</h1><p>Practical answers about visiting Dermis Aesthetics in Chemmad and arranging your consultation.</p></section>
         <section class="section faq">
           ${data.faqs.map((faq, index) => html`
             <details ${index === 0 ? "open" : ""}>

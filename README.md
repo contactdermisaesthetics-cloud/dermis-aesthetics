@@ -63,3 +63,17 @@ Use the exact same clinic name, address and phone number on:
 - Bing Places
 
 Consistency improves local search trust.
+
+## Building search-readable pages
+
+After editing assets/js/site-data.js or assets/js/app.js, run:
+
+```sh
+node scripts/build-seo.cjs
+```
+
+This generates the visible HTML in all six pages from the same templates used by the browser. It also generates canonical URLs, social metadata, MedicalClinic/WebSite/page structured data, and FAQPage answers from the visible FAQ data. Commit the generated HTML together with source changes. No npm dependencies are required.
+
+The canonical domain is https://dermisaestheticsclinic.com (matching CNAME). If the domain changes, update scripts/build-seo.cjs, robots.txt and sitemap.xml together. Keep clinic address, phone and hours accurate in site-data.js; update the structured opening hours in the build script when clinic hours change.
+
+After deployment, submit sitemap.xml through the site's verified Google Search Console and Bing Webmaster Tools accounts, and check the live URLs with URL Inspection and Google's Rich Results Test. Keep the Google Business Profile address aligned with the website. Search rankings, FAQ rich results and AI citations are not guaranteed by these changes.
