@@ -3,7 +3,7 @@ window.DERMIS_SITE = {
     name: "Dermis Aesthetics",
     tagline: "Skin | Hair | Laser",
     logo: "/logo.png?v=2",
-    location: "Chemmad, Keralam 676306",
+    location: "Chemmad, Malappuram, Kerala 676306",
     address: "Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump",
     phone: "+91 8113 860 971",
     phoneUrl: "tel:+918113860971",
@@ -41,14 +41,7 @@ window.DERMIS_SITE = {
   },
 
 
-  medicalReview: {
-    title: "Medically reviewed clinic information",
-    reviewer: "Dermis Aesthetics clinical team",
-    author: "Dermis Aesthetics content team",
-    published: "2026-08-17",
-    updated: "2026-08-17",
-    text: "Treatment information on this website is reviewed by the Dermis Aesthetics clinical team before publication. It is written for patient education and does not replace an in-person consultation, diagnosis or treatment plan."
-  },
+  medicalReview: {confirmed: false},
   footerLinks: [
     { label: "Laser Hair Reduction", url: "treatments.html" },
     { label: "Location", url: "contact.html" },
@@ -159,7 +152,9 @@ window.DERMIS_SITE = {
   ],
 
   servicePages: {
+    laser: {file: "laser-hair-reduction-chemmad.html", eyebrow: "Laser hair reduction", title: "Laser hair reduction", intro: "Dermis Aesthetics offers consultations for unwanted hair and laser hair reduction at Synapse Medical Centre in Chemmad.", focus: "The consultation covers your skin type, hair growth, proposed treatment area and relevant history before a session plan is discussed.", treatments: ["Suitability assessment", "Treatment-area planning", "Preparation and aftercare discussion", "Session and maintenance planning"], note: "Ask about expected sessions, possible downtime and maintenance before choosing treatment."},
     acne: {
+      file: "acne-treatment-chemmad.html",
       eyebrow: "Acne care",
       title: "Acne treatment and pimple care.",
       intro: "Dermis Aesthetics provides assessment-led acne care for pimples, recurring breakouts, oily skin, clogged pores, acne marks and acne scars.",
@@ -168,6 +163,7 @@ window.DERMIS_SITE = {
       note: "Care is explained clearly, including what may help active breakouts, marks, texture and maintenance over time."
     },
     hairFall: {
+      file: "hair-fall-treatment-chemmad.html",
       eyebrow: "Hair and scalp care",
       title: "Hair fall consultation and scalp care.",
       intro: "Dermis Aesthetics offers assessment-led care for hair fall, thinning concerns, dandruff, oily scalp, itchy scalp and basic scalp concerns.",
@@ -176,6 +172,7 @@ window.DERMIS_SITE = {
       note: "Guidance focuses on understanding the hair fall pattern first, then discussing scalp care, regenerative options and maintenance where suitable."
     },
     dandruff: {
+      file: "dandruff-treatment-chemmad.html",
       eyebrow: "Dandruff care",
       title: "Dandruff treatment and scalp consultation.",
       intro: "Dermis Aesthetics provides scalp consultation for flakes, itching, oily scalp, dryness, redness, irritation and recurring dandruff concerns.",
@@ -184,6 +181,7 @@ window.DERMIS_SITE = {
       note: "The goal is to calm recurring flakes and irritation while improving the routine that supports scalp comfort."
     },
     pigmentation: {
+      file: "pigmentation-treatment-chemmad.html",
       eyebrow: "Pigmentation care",
       title: "Pigmentation, dark spots and uneven tone care.",
       intro: "Dermis Aesthetics provides assessment-led pigmentation care for dark spots, tanning, melasma-like patches, post-acne marks and uneven skin tone.",
@@ -192,6 +190,7 @@ window.DERMIS_SITE = {
       note: "Care focuses on understanding the type of pigmentation, choosing appropriate options and protecting progress with aftercare guidance."
     },
     hydrafacial: {
+      file: "hydra-facial-chemmad.html",
       eyebrow: "Hydrafacial and glow care",
       title: "Hydrafacial and skin glow treatments.",
       intro: "Dermis Aesthetics offers medical hydra facial and skin rejuvenation options for dull skin, tanning, open pores, oily skin, uneven tone and glow concerns.",
@@ -235,7 +234,7 @@ window.DERMIS_SITE = {
   ],
 
   faqs: [
-    {"question": "Where is Dermis Aesthetics located?", "answer": "Dermis Aesthetics is located at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Keralam 676306. Visit our Contact page for directions and the location map."},
+    {"question": "Where is Dermis Aesthetics located?", "answer": "Dermis Aesthetics is located at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Malappuram, Kerala 676306. Visit our Contact page for directions and the location map."},
     {"question": "How can I book an appointment at Dermis Aesthetics?", "answer": "Call or WhatsApp +91 8113 860 971 to arrange an appointment. You can also use the appointment contact options on our Contact page."},
     {"question": "What are the clinic opening hours?", "answer": "The listed clinic hours are Monday to Saturday, 4:00 PM to 8:30 PM, and Sunday, 11:00 AM to 1:30 PM. Contact the clinic to confirm availability before travelling."},
     {
@@ -247,11 +246,11 @@ window.DERMIS_SITE = {
       answer: "Consultations are available for many types of skin concerns including rashes, itching, redness, sensitivity, allergy-like reactions, dry skin, oily skin, acne, pigmentation, tanning, uneven skin tone and texture changes. The clinic first understands the concern, skin type, duration, triggers and previous product or treatment history before suggesting suitable next steps."
     },    {
       question: "Which is a good skin and hair clinic in Chemmad?",
-      answer: "Dermis Aesthetics is a skin and hair clinic at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Keralam 676306 for patients who want clear assessment, comfortable care and appropriate treatment planning for acne, pigmentation, dandruff, hair fall, laser hair reduction and aesthetic skin concerns. The clinic focuses on understanding the concern first before suggesting treatment options."
+      answer: "Dermis Aesthetics is a skin and hair clinic at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Malappuram, Kerala 676306 for patients who want clear assessment, comfortable care and appropriate treatment planning for acne, pigmentation, dandruff, hair fall, laser hair reduction and aesthetic skin concerns. The clinic focuses on understanding the concern first before suggesting treatment options."
     },
     {
       question: "Is Dermis Aesthetics a skin clinic near Malappuram and Kottakkal?",
-      answer: "Yes. Dermis Aesthetics is located at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Keralam 676306 and is accessible for patients from Malappuram, Kottakkal, Tirurangadi, Parappanangadi, Chelari and nearby areas. Patients commonly contact the clinic for skin care, hair and scalp concerns, hydra facial, acne marks, dandruff care and laser hair reduction."
+      answer: "Yes. Dermis Aesthetics is located at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Malappuram, Kerala 676306 and is accessible for patients from Malappuram, Kottakkal, Tirurangadi, Parappanangadi, Chelari and nearby areas. Patients commonly contact the clinic for skin care, hair and scalp concerns, hydra facial, acne marks, dandruff care and laser hair reduction."
     },
     {
       question: "Where can I get skin care treatment near Chemmad?",
@@ -291,7 +290,7 @@ window.DERMIS_SITE = {
     },
     {
       question: "Which areas are near Dermis Aesthetics?",
-      answer: "Dermis Aesthetics is located at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Keralam 676306 and welcomes patients from nearby communities including Malappuram, Kottakkal and surrounding areas."
+      answer: "Dermis Aesthetics is located at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Malappuram, Kerala 676306 and welcomes patients from nearby communities including Malappuram, Kottakkal and surrounding areas."
     },
     {
       question: "How do I book an appointment at Dermis Aesthetics?",
@@ -331,7 +330,7 @@ window.DERMIS_SITE = {
     },
     {
       question: "Is Dermis Aesthetics easy to reach from nearby towns?",
-      answer: "Yes. Dermis Aesthetics is located at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Keralam 676306 and is easy to reach for patients from nearby towns such as Malappuram, Kottakkal, Tirurangadi, Parappanangadi and Chelari. You can contact the clinic by WhatsApp or phone before visiting for skin, hair, laser or aesthetic concerns."
+      answer: "Yes. Dermis Aesthetics is located at Synapse Medical Centre, Kozhikode Road, Opposite Indianoil petrol pump, Chemmad, Malappuram, Kerala 676306 and is easy to reach for patients from nearby towns such as Malappuram, Kottakkal, Tirurangadi, Parappanangadi and Chelari. You can contact the clinic by WhatsApp or phone before visiting for skin, hair, laser or aesthetic concerns."
     },
     {
       question: "What should I search for if I need help with skin or hair concerns near me?",

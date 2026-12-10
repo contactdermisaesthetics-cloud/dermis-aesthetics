@@ -45,9 +45,7 @@
         <div class="footer-contact-row">
           <section>
             <h3>Opening Hours</h3>
-            <p>Monday to Saturday</p>
-            <p>4:30 PM - 8:30 PM</p>
-            <p>Sunday: 11:30 AM - 2:00 PM</p>
+            ${data.clinic.hours.map(item => `<p>${escapeHtml(item.days)}: ${escapeHtml(item.time)}</p>`).join("")}
           </section>
           <section>
             <h3>Call Us</h3>
@@ -292,57 +290,11 @@
   }
 
   function testimonialMarquee() {
-    const testimonials = [
-      {
-        quote: "I came in with dandruff and scalp irritation that kept returning. The team explained the possible causes clearly and guided me with a simple care plan.",
-        name: "Dermis Patient",
-        detail: "Scalp care visit",
-        initials: "DP"
-      },
-      {
-        quote: "The consultation felt calm and personal. My acne concern was heard properly before treatment options were explained.",
-        name: "Dermis Patient",
-        detail: "Acne care visit",
-        initials: "AC"
-      },
-      {
-        quote: "I liked that the process was explained before starting. It helped me understand what to expect and how to care for my skin after the session.",
-        name: "Dermis Patient",
-        detail: "Skin treatment visit",
-        initials: "ST"
-      },
-      {
-        quote: "The clinic experience felt comfortable and professional. The guidance was clear without pressure.",
-        name: "Dermis Patient",
-        detail: "Aesthetic care visit",
-        initials: "DA"
-      }
-    ];
-    const cards = testimonials.map((item) => html`
-      <article class="testimonial-marquee-card">
-        <span class="testimonial-quote-mark" aria-hidden="true">&ldquo;</span>
-        <p>${escapeHtml(item.quote)}</p>
-        <div class="testimonial-person">
-          <span>${escapeHtml(item.initials)}</span>
-          <div>
-            <strong>${escapeHtml(item.name)}</strong>
-            <small>${escapeHtml(item.detail)}</small>
-          </div>
-        </div>
-      </article>
-    `).join("");
-
-    return html`
-      <section class="section testimonial-marquee-section" aria-label="Patient experiences at Dermis Aesthetics">
-        <div class="testimonial-marquee-heading">
-          <span class="eyebrow">Patient Experiences</span>
-          <h2>What patients say after visiting Dermis.</h2>
-        </div>
-        <div class="testimonial-marquee-track" aria-hidden="false">
-          <div class="testimonial-marquee-row">${cards}${cards}</div>
-        </div>
-      </section>
-    `;
+    return html`<section class="section testimonial-marquee-section" aria-label="Google reviews">
+      <span class="eyebrow">Patient feedback</span><h2>Read independent reviews on Google.</h2>
+      <p>Visit our Google profile to read feedback and find clinic information.</p>
+      <div class="actions">${button("Read Google Reviews", data.clinic.googleProfile, "secondary")}</div>
+    </section>`;
   }
   function homeFindUsSection() {
     const hours = data.clinic.hours.map((item) => html`
@@ -568,7 +520,7 @@
           </div>
           <div class="team-showcase" aria-label="Dermis Aesthetics care team">
             <article class="team-profile primary-profile">
-              <div class="team-avatar photo-avatar"><img src="assets/images/team/dr-raoof-malayil.png" alt="Dr. Raoof Malayil, Clinic Lead at Dermis Aesthetics"></div>
+              <div class="team-avatar photo-avatar"><img src="assets/images/team/dr-raoof-malayil.png" alt="Dr. Raoof Malayil, Clinic Lead at Dermis Aesthetics" loading="lazy" decoding="async"></div>
               <h3>Dr. Raoof Malayil</h3>
               <p>${escapeHtml(data.doctor.qualification)}<br>${escapeHtml(data.doctor.additionalQualification)}</p>
               <p>Reg. No: ${escapeHtml(data.doctor.registrationNumber)}</p>
@@ -611,7 +563,7 @@
       </main>
     `,    treatments: () => html`
       <main>
-        <section class="section page-hero"><h1>Skin, hair and laser treatments in Chemmad</h1><p>Explore care options at Dermis Aesthetics. Your consultation determines which treatments are suitable for your concerns.</p></section><section class="section treatment-list">${treatmentCards()}</section>
+        <section class="section page-hero"><h1>Skin, hair and laser treatments in Chemmad</h1><p>Explore care options at Dermis Aesthetics. Your consultation determines which treatments are suitable for your concerns.</p></section>${serviceLinks()}<section class="section treatment-list">${treatmentCards()}</section>
       </main>
     `,
 
@@ -818,7 +770,42 @@
     `
   };
 
+  function serviceLinks() {
+    return `<nav class="section service-page-links" aria-label="Explore care by concern"><h2>Explore care by concern</h2><ul>${Object.entries(data.servicePages).map(([key,item]) => `<li><a href="${item.file}">${escapeHtml(item.title.replace(/\.$/, ""))} in Chemmad</a></li>`).join("")}</ul></nav>`;
+  }
+  function servicePage(item) {
+    return html`<main><section class="section page-hero">
+      <p><a href="treatments.html">Treatments</a> / ${escapeHtml(item.eyebrow)}</p>
+      <h1>${escapeHtml(item.title.replace(/\.$/, ""))} in Chemmad</h1><p>${escapeHtml(item.intro)}</p>
+      <div class="actions">${button("Arrange a consultation", "contact.html")}${button("Call the clinic",data.clinic.phoneUrl,"secondary")}</div>
+    </section><section class="section"><h2>Your consultation</h2><p>${escapeHtml(item.focus)}</p>
+      <h2>Care options to discuss</h2><ul>${item.treatments.map(t=>`<li>${escapeHtml(t)}</li>`).join("")}</ul><p>${escapeHtml(item.note)}</p>
+      <h2>Suitability, preparation and aftercare</h2><p>Ask the clinic which options are suitable for you, what preparation is needed, what risks or downtime to expect, and which aftercare instructions apply to your plan. Treatment choices and results vary; no outcome is guaranteed.</p>
+      <h2>Before you book</h2><p>Confirm the proposed fees, session plan, follow-up arrangements and appointment availability with the clinic. A website enquiry does not confirm an appointment.</p>
+      <h2>Meet the clinic lead</h2><p><a href="about.html">Dr. ${escapeHtml(data.doctor.name)}</a>: ${escapeHtml(data.doctor.qualification)}; ${escapeHtml(data.doctor.additionalQualification)}. Reg. No: ${escapeHtml(data.doctor.registrationNumber)}.</p>
+      <h2>Visit Dermis Aesthetics</h2><p>${escapeHtml(data.clinic.address)}, ${escapeHtml(data.clinic.location)}.</p><p>${data.clinic.hours.map(h=>escapeHtml(h.days+": "+h.time)).join("; ")}</p>
+      <div class="actions">${button("Directions",data.clinic.mapUrl,"secondary")}${button("WhatsApp the clinic",data.clinic.whatsappUrl)}</div>
+      <p>Clinic information updated 11 December 2026. This page describes available consultations and does not replace individual medical advice.</p>
+    </section>${serviceLinks()}</main>`;
+  }
+  Object.entries(data.servicePages).forEach(([key,item]) => { pages[key] = () => servicePage(item); });
+
   root.innerHTML = renderHeader() + (pages[page] || pages.home)() + renderFooter() + renderWhatsAppChatbox();
+  // Event payloads deliberately exclude names, phones, concerns and message text.
+  window.dermisTrack = function(eventName, source) {
+    const payload = {event: eventName, contact_method: source, page_path: window.location.pathname};
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+    if (typeof window.gtag === "function") window.gtag("event", eventName, {contact_method: source, page_path: window.location.pathname});
+  };
+  document.addEventListener("click", function(event) {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (href.startsWith("tel:")) window.dermisTrack("call_click", "phone_link");
+    else if (/whatsapp\.com|wa\.me/.test(href)) window.dermisTrack("whatsapp_click", "whatsapp_link");
+    else if (/google\.com\/maps|maps\.google\.com/.test(href)) window.dermisTrack("directions_click", "map_link");
+  });
   const revealTargets = document.querySelectorAll([
     "main .page-hero h1",
     "main .page-hero p",
@@ -896,7 +883,7 @@
 
   const heroVideo = document.querySelector(".hero-video");
   if (heroVideo) {
-    const canUseHeroVideo = !navigator.connection?.saveData;
+    const canUseHeroVideo = !navigator.connection?.saveData && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (canUseHeroVideo && heroVideo.dataset.src) {
       heroVideo.src = heroVideo.dataset.src;
       heroVideo.setAttribute("autoplay", "");
@@ -1015,6 +1002,7 @@
           headers: { Accept: "application/json" }
         });
         if (!response.ok) throw new Error("Form submission failed");
+        window.dermisTrack?.("enquiry_sent", "email_form");
         form.reset();
         if (status) {
           status.textContent = "Thank you. Your enquiry has been sent to Dermis Aesthetics.";
@@ -1049,7 +1037,8 @@
         subject ? `Concern: ${subject}` : "",
         message ? `Message: ${message}` : ""
       ].filter(Boolean);
-      window.open(whatsappBaseUrl + encodeURIComponent(lines.join("\\n")), "_blank", "noopener");
+      window.dermisTrack?.("whatsapp_click", "contact_form");
+      window.open(whatsappBaseUrl + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
     });
   });
   if (whatsappPopup && whatsappPopupClose) {
