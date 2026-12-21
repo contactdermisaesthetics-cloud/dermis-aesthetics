@@ -561,9 +561,12 @@
           </div>
         </section>
       </main>
-    `,    treatments: () => html`
+    `,
+    treatments: () => html`
       <main>
-        <section class="section page-hero"><h1>Skin, hair and laser treatments in Chemmad</h1><p>Explore care options at Dermis Aesthetics. Your consultation determines which treatments are suitable for your concerns.</p></section>${serviceLinks()}<section class="section treatment-list">${treatmentCards()}</section>
+        <section class="section page-hero"><h1>Skin, hair and laser treatments in Chemmad</h1><p>Explore care options at Dermis Aesthetics. Your consultation determines which treatments are suitable for your concerns.</p></section>
+        <section class="section treatment-list">${treatmentCards()}</section>
+        ${serviceLinks()}
       </main>
     `,
 
@@ -774,19 +777,27 @@
     return `<nav class="section service-page-links" aria-label="Explore care by concern"><h2>Explore care by concern</h2><ul>${Object.entries(data.servicePages).map(([key,item]) => `<li><a href="${item.file}">${escapeHtml(item.title.replace(/\.$/, ""))} in Chemmad</a></li>`).join("")}</ul></nav>`;
   }
   function servicePage(item) {
-    return html`<main><section class="section page-hero">
+    return html`<main class="care-page"><section class="section page-hero">
       <p><a href="treatments.html">Treatments</a> / ${escapeHtml(item.eyebrow)}</p>
       <h1>${escapeHtml(item.title.replace(/\.$/, ""))} in Chemmad</h1><p>${escapeHtml(item.intro)}</p>
       <div class="actions">${button("Arrange a consultation", "contact.html")}${button("Call the clinic",data.clinic.phoneUrl,"secondary")}</div>
-    </section><section class="section"><h2>Your consultation</h2><p>${escapeHtml(item.focus)}</p>
-      <h2>Care options to discuss</h2><ul>${item.treatments.map(t=>`<li>${escapeHtml(t)}</li>`).join("")}</ul><p>${escapeHtml(item.note)}</p>
-      <h2>Suitability, preparation and aftercare</h2><p>Ask the clinic which options are suitable for you, what preparation is needed, what risks or downtime to expect, and which aftercare instructions apply to your plan. Treatment choices and results vary; no outcome is guaranteed.</p>
-      <h2>Before you book</h2><p>Confirm the proposed fees, session plan, follow-up arrangements and appointment availability with the clinic. A website enquiry does not confirm an appointment.</p>
-      <h2>Meet the clinic lead</h2><p><a href="about.html">Dr. ${escapeHtml(data.doctor.name)}</a>: ${escapeHtml(data.doctor.qualification)}; ${escapeHtml(data.doctor.additionalQualification)}. Reg. No: ${escapeHtml(data.doctor.registrationNumber)}.</p>
-      <h2>Visit Dermis Aesthetics</h2><p>${escapeHtml(data.clinic.address)}, ${escapeHtml(data.clinic.location)}.</p><p>${data.clinic.hours.map(h=>escapeHtml(h.days+": "+h.time)).join("; ")}</p>
+    </section><div class="care-grid">
+      <section><h2>Your consultation</h2><p>${escapeHtml(item.focus)}</p>
+      </section>
+      <section><h2>Care options to discuss</h2><ul>${item.treatments.map(t=>`<li>${escapeHtml(t)}</li>`).join("")}</ul><p>${escapeHtml(item.note)}</p>
+      </section>
+      <section><h2>Suitability, preparation and aftercare</h2><p>Ask the clinic which options are suitable for you, what preparation is needed, what risks or downtime to expect, and which aftercare instructions apply to your plan. Treatment choices and results vary; no outcome is guaranteed.</p>
+      </section>
+      <section><h2>Before you book</h2><p>Confirm the proposed fees, session plan, follow-up arrangements and appointment availability with the clinic. A website enquiry does not confirm an appointment.</p>
+      </section>
+      <section><h2>Meet the clinic lead</h2><p><a href="about.html">Dr. ${escapeHtml(data.doctor.name)}</a>: ${escapeHtml(data.doctor.qualification)}; ${escapeHtml(data.doctor.additionalQualification)}. Reg. No: ${escapeHtml(data.doctor.registrationNumber)}.</p>
+      </section>
+      <section><h2>Visit Dermis Aesthetics</h2><p>${escapeHtml(data.clinic.address)}, ${escapeHtml(data.clinic.location)}.</p><p>${data.clinic.hours.map(h=>escapeHtml(h.days+": "+h.time)).join("; ")}</p>
       <div class="actions">${button("Directions",data.clinic.mapUrl,"secondary")}${button("WhatsApp the clinic",data.clinic.whatsappUrl)}</div>
-      <p>Clinic information updated 11 December 2026. This page describes available consultations and does not replace individual medical advice.</p>
-    </section>${serviceLinks()}</main>`;
+      </section>
+    </div>
+    <p class="care-note">Clinic information updated 11 December 2026. This page describes available consultations and does not replace individual medical advice.</p>
+    ${serviceLinks()}</main>`;
   }
   Object.entries(data.servicePages).forEach(([key,item]) => { pages[key] = () => servicePage(item); });
 
