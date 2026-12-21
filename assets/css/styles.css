@@ -11106,3 +11106,112 @@ body[data-page="contact"] .contact-hours-panel .hours-grid span {
   padding: 4px;
   border-radius: inherit;
 }
+/* Treatments, concern guides and FAQ */
+body[data-page="treatments"] main::before { content: none !important; }
+body[data-page="treatments"] main { padding: 0 max(20px, 5vw) 64px !important; }
+main.care-page { background: linear-gradient(155deg, #fff7fb, #faf9fc 55%, #f5f6fe); padding: 0 max(20px, 5vw) 64px; }
+main > .section.page-hero {
+  display: block; min-height: 0; width: 100%; max-width: 980px;
+  margin: 0 auto; padding: clamp(36px, 5vw, 72px) 0;
+  background: transparent; text-align: center;
+}
+body[data-page="qa"] main > .page-hero { padding-inline: 20px; }
+body:not([data-page="home"]) main > .section.page-hero h1 {
+  font-size: clamp(30px, 4vw, 54px) !important;
+  line-height: 1.1 !important; text-wrap: balance; margin: 0 auto;
+}
+main > .section.page-hero p {
+  margin: 18px auto 0; max-width: 680px; font-size: 17px; line-height: 1.65; text-wrap: pretty;
+}
+main.care-page .page-hero p:first-child { margin: 0 auto 16px; font-size: 15px; }
+.care-page a:not(.button):not(.service-page-links a) { color: #793472; text-underline-offset: 3px; }
+.care-page .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.care-page .page-hero .actions { justify-content: center; }
+.care-grid, .care-note, main.care-page nav.service-page-links {
+  width: min(100%, 1120px); margin-inline: auto;
+}
+.care-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.care-grid section {
+  padding: clamp(22px, 2.6vw, 36px); background: #fff;
+  border: 1px solid #eae1ec; border-radius: 22px;
+}
+.care-grid section:last-child { background: #f4effa; }
+main .care-grid h2, main nav.service-page-links h2 {
+  font-size: clamp(23px, 2vw, 29px) !important; line-height: 1.2 !important;
+  margin: 0 0 14px; text-wrap: balance;
+}
+.care-grid p, .care-grid ul { font-size: 16px; line-height: 1.65; color: #465267; margin: 12px 0 0; }
+.care-grid ul { padding-left: 20px; }
+.care-grid li::marker { color: #a22a83; }
+main .care-note { font-size: 14px; color: #586376; line-height: 1.6; margin-block: 22px 0; }
+main nav.section.service-page-links {
+  display: block; width: min(100%,1220px); max-width: none;
+  margin: clamp(40px,5vw,68px) auto 0; padding: 36px 0 0; border-top: 1px solid #e5d7e6;
+}
+main nav.service-page-links h2 { font-size: clamp(26px,3vw,38px) !important; text-align: center; margin-bottom: 24px; }
+nav.service-page-links ul {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  list-style: none; gap: 16px; padding: 0; margin: 0;
+}
+main nav.service-page-links li a {
+  height: 100%; padding: 18px 20px; min-height: 76px; gap: 16px;
+  font-size: 16px; line-height: 1.45; font-weight: 650; text-align: left;
+  justify-content: space-between; border-radius: 16px; box-shadow: 0 6px 20px #40224508;
+}
+nav.service-page-links li a::after { content: "→"; color: #a12c86; font-size: 21px; }
+nav.service-page-links a:focus-visible { outline: 3px solid #94247d; outline-offset: 3px; }
+body[data-page="qa"] main .faq { padding-top: 0; }
+@media (max-width: 960px) {
+  nav.service-page-links ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 800px) {
+  .care-grid { grid-template-columns: 1fr; gap: 14px; }
+}
+@media (max-width: 600px) {
+  nav.service-page-links ul { grid-template-columns: 1fr; gap: 12px; }
+  main nav.service-page-links li a { min-height: 58px; padding: 14px 16px; }
+  .care-page .actions .button { width: 100%; white-space: normal; text-align: center; }
+}
+
+/* Keep article headings and clinic details within their columns. */
+main.blog-page .blog-grid-premium {
+  width: min(1160px, 90%); padding-inline: 0 !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+}
+main.blog-page .blog-grid-premium .blog-card {
+  grid-column: auto !important; display: flex !important; flex-direction: column;
+  min-width: 0; min-height: 0;
+}
+main.blog-page .blog-grid-premium .blog-card > .blog-card-media {
+  width: 100% !important; height: auto !important; min-height: 0 !important;
+  aspect-ratio: 16/10; flex: none;
+}
+main.blog-page .blog-grid-premium .blog-card-body {
+  min-width: 0; width: 100%; padding: clamp(18px,2vw,28px) !important;
+  display: flex; flex-direction: column; align-items: flex-start; flex: 1;
+}
+main.blog-page .blog-grid-premium .blog-card-body h2 {
+  font-size: clamp(23px,2vw,30px) !important; line-height: 1.2 !important;
+  margin: 14px 0; overflow-wrap: anywhere; max-width: 100%; text-wrap: pretty;
+}
+main.blog-page .blog-card-body p, body[data-page="qa"] .faq details p { font-size: 16px !important; line-height: 1.65 !important; }
+main.blog-page .blog-card-body .blog-meta { flex-wrap: wrap; }
+main.blog-page .blog-card-body .blog-read-link { margin-top: auto; }
+body[data-page="qa"] main .faq { display: block; width: min(900px,90%); margin: auto; padding-inline: 0; }
+body[data-page="qa"] main .faq details { width: 100%; max-width: none; }
+body[data-page="qa"] main .faq summary { font-size: 18px !important; line-height: 1.4; }
+main .clinic-hours p { grid-template-columns: repeat(auto-fit,minmax(min(100%,145px),1fr)); gap: 4px 12px; }
+main .card .card-body h3 { overflow-wrap: anywhere; }
+@media (max-width: 1000px) {
+  main.blog-page .blog-grid-premium { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+}
+@media (max-width: 660px) {
+  main.blog-page .blog-grid-premium { grid-template-columns: minmax(0,1fr) !important; }
+}
+
+@media (min-width: 768px) {
+  body[data-page="home"] .hero-content .hero-styled-title {
+    width: max-content !important;
+    max-width: 89vw !important;
+  }
+}
