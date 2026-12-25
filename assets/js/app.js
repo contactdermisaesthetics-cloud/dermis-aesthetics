@@ -802,12 +802,69 @@
   Object.entries(data.servicePages).forEach(([key,item]) => { pages[key] = () => servicePage(item); });
 
   root.innerHTML = renderHeader() + (pages[page] || pages.home)() + renderFooter() + renderWhatsAppChatbox();
-  // Event payloads deliberately exclude names, phones, concerns and message text.
+  // Only measure contact intent after opt-in. Avoid sending treatment paths or link targets.
+  const measurementId = "G-Z2DYK5HZST";
+  const consentKey = "dermis-contact-analytics";
+  const allowedEvents = {call_click: ["phone_link"], whatsapp_click: ["whatsapp_link", "contact_form"]};
+  let enabled = false;
+  function enableAnalytics() {
+    if (enabled || location.hostname !== "dermisaestheticsclinic.com" || !/^G-[A-Z0-9]+$/.test(measurementId)) return;
+    enabled = true;
+    window["ga-disable-" + measurementId] = false;
+    if (window.contactLayer) return;
+    window.contactLayer = [];
+    function tag() { window.contactLayer.push(arguments); }
+    tag("consent", "default", {analytics_storage:"granted", ad_storage:"denied", ad_user_data:"denied", ad_personalization:"denied"});
+    tag("js", new Date());
+    tag("config", measurementId, {
+      send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false,
+      page_location:"https://dermisaestheticsclinic.com/", page_title:"Dermis Aesthetics", page_referrer:""
+    });
+    const script = document.createElement("script");
+    script.async = true;
+    script.referrerPolicy = "no-referrer";
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId + "&l=contactLayer";
+    document.head.append(script);
+  }
+  if (/^G-[A-Z0-9]+$/.test(measurementId)) {
+    const notice = document.createElement("aside");
+    notice.setAttribute("aria-label", "Optional analytics");
+    notice.style.cssText = "position:fixed;bottom:12px;left:12px;width:min(350px,calc(100vw - 100px));padding:14px;background:white;color:#183631;box-shadow:0 3px 24px #0002;border-radius:12px;font:14px/1.4 system-ui;z-index:9999";
+    notice.innerHTML = 'Allow Google Analytics cookies to count call and WhatsApp clicks? We exclude form answers and messages. Change this in the footer.<div style="margin-top:10px;display:flex;gap:8px"><button type="button">Allow</button><button type="button">Decline</button></div>';
+    document.body.append(notice);
+    const settings = document.createElement("button");
+    settings.type = "button";
+    settings.textContent = "Analytics preferences";
+    settings.style.cssText = "color:inherit;background:transparent;text-decoration:underline;cursor:pointer;padding:12px";
+    document.querySelector("footer")?.append(settings);
+    settings.onclick = () => { notice.hidden = false; };
+    let choice;
+    try { choice = localStorage.getItem(consentKey); } catch {}
+    notice.hidden = choice === "yes" || choice === "no";
+    if (choice === "yes") enableAnalytics();
+    notice.querySelectorAll("button").forEach((button,index) => {
+      button.style.cssText = "background:#174e47;color:white;border:0;padding:10px 14px;border-radius:6px;cursor:pointer";
+      button.onclick = () => {
+        notice.hidden = true;
+        try { localStorage.setItem(consentKey, index ? "no" : "yes"); } catch {}
+        if (!index) enableAnalytics();
+        else {
+          window["ga-disable-" + measurementId] = true;
+          enabled = false;
+          for (const name of ["_ga", "_ga_" + measurementId.slice(2)]) {
+            document.cookie = name + "=; Max-Age=0; Path=/; Domain=dermisaestheticsclinic.com; Secure";
+          }
+        }
+      };
+    });
+  }
   window.dermisTrack = function(eventName, source) {
-    const payload = {event: eventName, contact_method: source, page_path: window.location.pathname};
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(payload);
-    if (typeof window.gtag === "function") window.gtag("event", eventName, {contact_method: source, page_path: window.location.pathname});
+    window.dataLayer.push({event:eventName, contact_method:source});
+    if (!allowedEvents[eventName]?.includes(source)) return;
+    if (!enabled) return;
+    function tag() { window.contactLayer.push(arguments); }
+    tag("event", eventName, {send_to:measurementId, contact_method:source, transport_type:"beacon"});
   };
   document.addEventListener("click", function(event) {
     const link = event.target.closest("a[href]");
