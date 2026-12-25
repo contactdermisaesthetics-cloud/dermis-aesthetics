@@ -14,8 +14,8 @@ window.DERMIS_SITE = {
       { days: "MON-SAT", time: "4:00 PM - 8:30 PM" },
       { days: "SUN", time: "11:00 AM - 1:30 PM" }
     ],
-    mapEmbed: "https://www.google.com/maps?q=Dermis%20Aesthetics%2C%20Synapse%20Medical%20Centre%2C%20Kozhikode%20Road%2C%20Opposite%20Indianoil%20petrol%20pump%2C%20Chemmad%2C%20Keralam%20676306&output=embed",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Dermis%20Aesthetics%2C%20Synapse%20Medical%20Centre%2C%20Kozhikode%20Road%2C%20Opposite%20Indianoil%20petrol%20pump%2C%20Chemmad%2C%20Keralam%20676306",
+    mapEmbed: "https://maps.google.com/maps?cid=18347690274289417204&output=embed",
+    mapUrl: "https://maps.google.com/maps?cid=18347690274289417204",
     heroVideo: "assets/videos/hero-merged.mp4?v=5",
     heroPoster: "assets/images/clinic-hero.jpg",
     googleProfile: "https://share.google/ozeTuakBhKpFZtRlm",
