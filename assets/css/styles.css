@@ -11253,5 +11253,3 @@ main .card .card-body h3 { overflow-wrap: anywhere; }
 @media (min-width:761px) {
   body[data-page="home"] .contact-consent { left:auto !important; right:92px; }
 }
-/* Keep the logo legible over dark video frames. */
-body[data-page="home"] .site-header .brand.logo-container { background:rgba(255,255,255,.95); padding:5px 12px; border-radius:12px; box-sizing:border-box; }
