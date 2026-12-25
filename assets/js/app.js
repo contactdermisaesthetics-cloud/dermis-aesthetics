@@ -416,19 +416,26 @@
           <video class="hero-video" data-src="${data.clinic.heroVideo}" muted loop playsinline preload="none" aria-hidden="true"></video>
           <div class="hero-overlay"></div>
           <div class="hero-content">
-            <h1 class="hero-styled-title"><span>Reveal Your Best Skin.</span><em>Rediscover Your Confidence.</em></h1>
+            <h1 class="hero-styled-title"><span>Skin &amp; Hair Clinic</span><em>in Chemmad</em></h1>
             <div class="actions hero-conversion-actions">
-              <a class="button primary call-button" href="${data.clinic.phoneUrl}">Book Consultation</a>
+              <a class="button primary call-button" href="${data.clinic.phoneUrl}">Call 81138 60971</a>
               <a class="button secondary whatsapp-button" href="${data.clinic.whatsappUrl}" target="_blank" rel="noopener">${whatsappIcon()} WhatsApp Now</a>
             </div>
             <div class="hero-trust-row" aria-label="Dermis Aesthetics trust highlights">
-              <span>Skin, hair and laser clinic</span>
+              <span>Dermis Aesthetics · Skin, hair and laser care</span>
               <span>${escapeHtml(data.clinic.address)}, ${escapeHtml(data.clinic.location)}</span>
 
             </div>
           </div>
         </section>
 
+        <div class="clinic-guide">
+          <div><h2>Visit our Chemmad clinic</h2>
+          <p>Synapse Medical Centre, Kozhikode Road, opposite the IndianOil petrol pump.</p>
+          <p>Mon–Sat 4:00–8:30 pm · Sun 11:00 am–1:30 pm</p>
+          <a href="https://maps.google.com/maps?cid=18347690274289417204" target="_blank" rel="noopener">Directions and Google reviews ↗</a></div>
+          <nav aria-label="Treatment consultations"><h2>Explore consultations</h2><div><a href="acne-treatment-chemmad.html">Acne &amp; acne scars</a><a href="dandruff-treatment-chemmad.html">Dandruff &amp; scalp care</a><a href="hair-fall-treatment-chemmad.html">Hair fall</a><a href="hydra-facial-chemmad.html">HydraFacial</a><a href="laser-hair-reduction-chemmad.html">Laser hair reduction</a><a href="pigmentation-treatment-chemmad.html">Pigmentation</a></div></nav>
+        </div>
         <section class="section dermis-about-showcase" aria-label="Why choose Dermis Aesthetics">
           <div class="dermis-showcase-copy">
             <h2>Dermis Aesthetics <em>Where Confidence Begins</em></h2>
@@ -828,6 +835,7 @@
   }
   if (/^G-[A-Z0-9]+$/.test(measurementId)) {
     const notice = document.createElement("aside");
+    notice.className = "contact-consent";
     notice.setAttribute("aria-label", "Optional analytics");
     notice.style.cssText = "position:fixed;bottom:12px;left:12px;width:min(350px,calc(100vw - 100px));padding:14px;background:white;color:#183631;box-shadow:0 3px 24px #0002;border-radius:12px;font:14px/1.4 system-ui;z-index:9999";
     notice.innerHTML = 'Allow Google Analytics cookies to count call and WhatsApp clicks? We exclude form answers and messages. Change this in the footer.<div style="margin-top:10px;display:flex;gap:8px"><button type="button">Allow</button><button type="button">Decline</button></div>';
