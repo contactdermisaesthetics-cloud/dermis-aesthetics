@@ -11229,7 +11229,7 @@ main .card .card-body h3 { overflow-wrap: anywhere; }
   .clinic-guide { grid-template-columns:1fr; font-size:15px; }
   body { padding-bottom:calc(76px + env(safe-area-inset-bottom)) !important; }
   html { scroll-padding-bottom:90px; }
-  body .mobile-contact { display:grid; grid-template-columns:1fr 1fr; gap:10px; position:fixed; inset:auto 0 0; z-index:9000; background:#fff; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow:0 -4px 22px #29123d1a; }
+  body .mobile-contact { display:grid; grid-template-columns:1fr 1fr; gap:10px; position:fixed; inset:auto 0 0; z-index:9000; background:transparent; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); box-shadow:none; }
   .mobile-contact a { display:flex; align-items:center; justify-content:center; min-height:48px; font-size:16px; font-weight:700; border-radius:28px; background:#67387d; color:white; text-decoration:none; }
   .mobile-contact a:last-child { background:#07684f; }
   body .whatsapp-float, body .whatsapp-popup, body[data-page="home"] .hero-content .actions.hero-conversion-actions { display:none !important; }
