@@ -23,7 +23,7 @@
     return html`
       <header class="site-header">
         <a class="brand logo-container" href="/" aria-label="${data.clinic.name} home">
-          <img src="${data.clinic.logo}" alt="${data.clinic.name} Logo" class="site-logo">
+          <img src="${data.clinic.logo.replace(/^\//, '')}" alt="${data.clinic.name} Logo" class="site-logo">
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
           <span></span>
@@ -70,7 +70,7 @@
           <section>
             <h3>Quick Help</h3>
             <a href="${data.clinic.whatsappUrl}" target="_blank" rel="noopener">WhatsApp Now</a>
-            <a href="${data.clinic.phoneUrl}">Enquire Now</a>
+            <a href="${data.clinic.phoneUrl}">Call the clinic</a>
             <a href="${data.clinic.googleProfile}" target="_blank" rel="noopener">Google Profile</a>
             <a href="${data.clinic.mapUrl}" target="_blank" rel="noopener">Location</a>
           </section>
@@ -134,7 +134,7 @@
       </button>
       <aside class="whatsapp-popup whatsapp-chatbox" aria-live="polite" aria-label="WhatsApp chat preview">
         <div class="whatsapp-chat-header">
-          <div class="whatsapp-chat-avatar"><img src="${data.clinic.logo}" alt="${data.clinic.name} logo"></div>
+          <div class="whatsapp-chat-avatar"><img src="${data.clinic.logo.replace(/^\//, '')}" alt="${data.clinic.name} logo"></div>
           <div class="whatsapp-chat-title">
             <strong>Dermis Aesthetics</strong>
           </div>
@@ -142,12 +142,12 @@
         </div>
         <div class="whatsapp-chat-body">
           <div class="whatsapp-bubble incoming">Hi, welcome to Dermis Aesthetics.</div>
-          <div class="whatsapp-bubble incoming">Tell us what is bothering you. We will guide you with the next step.</div>
+          <div class="whatsapp-bubble incoming">Write a draft here, then tap the arrow to open WhatsApp. Send it there to reach the clinic.</div>
         </div>
         <div class="whatsapp-chat-compose">
           <label class="sr-only" for="whatsappConcern">Your concern or question</label>
-          <textarea id="whatsappConcern" class="whatsapp-chat-input" rows="1" placeholder="Type your concern"></textarea>
-          <a class="whatsapp-popup-button" href="${data.clinic.whatsappUrl}" target="_blank" rel="noopener" aria-label="Send message on WhatsApp">
+          <textarea id="whatsappConcern" class="whatsapp-chat-input" rows="1" placeholder="Type a draft"></textarea>
+          <a class="whatsapp-popup-button" href="${data.clinic.whatsappUrl}" target="_blank" rel="noopener" aria-label="Continue to WhatsApp">
             <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
               <path d="M5 6.8 27 16 5 25.2v-7.4L17.5 16 5 14.2V6.8Z"/>
             </svg>
@@ -205,18 +205,22 @@
       </div>
     `;
   }
+  function careLink(title) {
+    const key = {"Laser Hair Reduction":"laser", "Medical Hydra Facial":"hydrafacial", "Microneedling":"acne", "PRP Therapy":"hairFall", "GFC Treatment":"hairFall"}[title];
+    return key ? data.servicePages[key].file : "contact.html";
+  }
   function treatmentCards(limit) {
     return data.treatments.slice(0, limit || data.treatments.length).map((treatment) => html`
-      <article class="card">
+      <a class="card treatment-link" href="${careLink(treatment.title)}">
         <div class="card-media">
           <img src="${escapeHtml(treatment.image)}" alt="${escapeHtml(treatment.title)} treatment at ${escapeHtml(data.clinic.name)}" loading="lazy" onerror="this.closest('.card-media').classList.add('image-missing'); this.remove();">
         </div>
         <div class="card-body">
           <span class="card-kicker">${escapeHtml(treatment.category || "Treatment")}</span>
           <h3>${escapeHtml(treatment.title)}</h3>
-          <p>${escapeHtml(treatment.text)}</p>
+          <p>${escapeHtml(treatment.text)}</p><span class="care-action">${careLink(treatment.title)==="contact.html" ? "Contact the clinic" : "View care options"} →</span>
         </div>
-      </article>
+      </a>
     `).join("");
   }
 
@@ -266,7 +270,7 @@
             <span>${escapeHtml(featuredReel.label)}</span>
             <h3>${escapeHtml(featuredReel.title)}</h3>
             <p class="instagram-featured-description">${escapeHtml(featuredReel.text)}</p>
-            <a href="${escapeHtml(featuredReel.url)}" target="_blank" rel="noopener">Visit Instagram</a>
+            <a href="${escapeHtml(featuredReel.url)}" target="_blank" rel="noopener">Watch on Instagram</a>
           </div>
         </article>
         <div class="instagram-reels treatment-video-grid" aria-label="Dermis treatment video showcase">
@@ -328,24 +332,24 @@
         <form class="home-contact-form formspree-form" action="https://formspree.io/f/xzdnkebb" method="POST" aria-label="Send enquiry to Dermis Aesthetics">
           <input type="hidden" name="_subject" value="New Dermis Aesthetics website enquiry">
           <span class="eyebrow">Contact Dermis</span>
-          <h2>Tell us your concern</h2>
+          <h2>Request a callback</h2>
           <label>
             <span>Your Name</span>
             <input type="text" name="name" placeholder="Your Name" autocomplete="name">
           </label>
           <label>
-            <span>Your Phone</span>
-            <input type="tel" name="phone" placeholder="Your Phone" autocomplete="tel">
+            <span>Phone (required)</span>
+            <input type="tel" name="phone" placeholder="Your Phone" autocomplete="tel" required inputmode="tel" pattern="(?=(?:[^0-9]*[0-9]){7,15}[^0-9]*$)[0-9 +\\-\\(\\)]+" title="Enter 7 to 15 digits, including your area code if needed">
           </label>
           <label>
-            <span>Concern</span>
-            <input type="text" name="subject" placeholder="Acne, hair fall, pigmentation...">
+            <span>Topic (optional)</span>
+            <input type="text" name="subject" placeholder="Appointment or clinic enquiry">
           </label>
           <label>
-            <span>Message</span>
-            <textarea name="message" rows="5" placeholder="Tell us briefly what you need help with"></textarea>
+            <span>Message (optional)</span>
+            <textarea name="message" rows="5" placeholder="Preferred callback time. Please omit private medical details."></textarea>
           </label>
-          <button type="submit">Send Message</button>
+          <button type="submit">Request callback</button><p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </section>
     `;
@@ -429,13 +433,6 @@
           </div>
         </section>
 
-        <div class="clinic-guide">
-          <div><h2>Visit our Chemmad clinic</h2>
-          <p>Synapse Medical Centre, Kozhikode Road, opposite the IndianOil petrol pump.</p>
-          <p>Mon–Sat 4:00–8:30 pm · Sun 11:00 am–1:30 pm</p>
-          <a href="https://maps.google.com/maps?cid=18347690274289417204" target="_blank" rel="noopener">Directions and Google reviews ↗</a></div>
-          <nav aria-label="Treatment consultations"><h2>Explore consultations</h2><div><a href="acne-treatment-chemmad.html">Acne &amp; acne scars</a><a href="dandruff-treatment-chemmad.html">Dandruff &amp; scalp care</a><a href="hair-fall-treatment-chemmad.html">Hair fall</a><a href="hydra-facial-chemmad.html">HydraFacial</a><a href="laser-hair-reduction-chemmad.html">Laser hair reduction</a><a href="pigmentation-treatment-chemmad.html">Pigmentation</a></div></nav>
-        </div>
         <section class="section dermis-about-showcase" aria-label="Why choose Dermis Aesthetics">
           <div class="dermis-showcase-copy">
             <h2>Dermis Aesthetics <em>Where Confidence Begins</em></h2>
@@ -457,9 +454,10 @@
 
         <section class="section home-treatments-section">
           <div class="home-treatments-title"><h2>Treatments</h2></div>
+          <details class="care-menu"><summary>Find care by concern</summary><nav aria-label="Treatment consultations"><a href="acne-treatment-chemmad.html">Acne &amp; acne scars</a><a href="dandruff-treatment-chemmad.html">Dandruff &amp; scalp care</a><a href="hair-fall-treatment-chemmad.html">Hair fall</a><a href="hydra-facial-chemmad.html">HydraFacial</a><a href="laser-hair-reduction-chemmad.html">Laser hair reduction</a><a href="pigmentation-treatment-chemmad.html">Pigmentation</a></nav></details>
           <div class="treatment-list home-treatment-list">${treatmentCards()}</div>
           <div class="section-actions">
-            ${button("View Full Treatments", "treatments.html", "secondary")}
+            ${button("Explore all consultations", "treatments.html", "secondary")}
           </div>
         </section>
 
@@ -611,66 +609,58 @@
         {
           title: "Acne care starts with understanding your skin",
           category: "Acne & Skin Clarity",
-          time: "3 min read",
           image: "https://images.pexels.com/photos/3985329/pexels-photo-3985329.jpeg?auto=compress&cs=tinysrgb&w=1200",
           text: "Breakouts, oily skin, acne marks and recurring pimples need a calm look at your skin type, routine and triggers before choosing care.",
-          url: "treatments.html"
+          url: "acne-treatment-chemmad.html"
         },
         {
           title: "When dandruff keeps coming back",
           category: "Scalp Comfort",
-          time: "2 min read",
           image: "assets/images/blog-covers/blog-dandruff-cover.png",
           text: "Flakes, itching and scalp irritation can have different causes. We explain what may be happening and how scalp care can be planned.",
-          url: "treatments.html"
+          url: "dandruff-treatment-chemmad.html"
         },
         {
           title: "Pigmentation and dark spots: what to know",
           category: "Tone & Pigmentation",
-          time: "3 min read",
           image: "assets/images/blog-covers/blog-carbon-laser-cover.png",
           text: "Dark spots, tanning, melasma and uneven tone are approached differently depending on your skin type and depth of pigmentation.",
-          url: "treatments.html"
+          url: "pigmentation-treatment-chemmad.html"
         },
         {
           title: "Hair fall care needs proper assessment",
           category: "Hair & Scalp",
-          time: "3 min read",
           image: "assets/images/blog-covers/blog-hair-fall-cover.png",
           text: "Hair fall may be linked to scalp health, stress, lifestyle, nutrition or history. The first step is understanding the reason clearly.",
-          url: "treatments.html"
+          url: "hair-fall-treatment-chemmad.html"
         },
         {
           title: "Hydra facial and skin glow treatments",
           category: "Skin Glow",
-          time: "2 min read",
           image: "assets/images/blog-covers/blog-hydra-facial-cover.png",
           text: "Skin glow care should feel fresh and suitable for your skin. We explain what to expect before starting any facial treatment.",
-          url: "treatments.html"
+          url: "hydra-facial-chemmad.html"
         },
         {
           title: "Laser hair reduction: simple patient guidance",
           category: "Laser Care",
-          time: "3 min read",
           image: "assets/images/instagram-covers/carbon-laser-reel.jpg",
           text: "Laser hair reduction works best when sessions, skin type, hair growth and maintenance are explained properly from the beginning.",
-          url: "treatments.html"
+          url: "laser-hair-reduction-chemmad.html"
         },
         {
           title: "Microneedling for texture and acne marks",
           category: "Skin Texture",
-          time: "2 min read",
           image: "assets/images/treatments/microneedling.jpg",
           text: "For texture concerns, microneedling may be discussed after checking sensitivity, goals and aftercare needs.",
-          url: "treatments.html"
+          url: "acne-treatment-chemmad.html"
         },
         {
           title: "PRP and GFC care for appropriate hair concerns",
           category: "Regenerative Care",
-          time: "3 min read",
           image: "assets/images/treatments/GFC.jpg",
           text: "PRP and GFC are discussed only after understanding the concern, scalp condition and whether the treatment is appropriate for the patient.",
-          url: "treatments.html"
+          url: "hair-fall-treatment-chemmad.html"
         }
       ];
 
@@ -680,15 +670,15 @@
           <section class="section blog-grid blog-grid-premium" aria-label="Dermis blog articles">
             ${posts.map((post, index) => html`
               <article class="blog-card ${index === 0 ? "featured-blog-card" : ""}">
-                <a class="blog-card-media" href="${escapeHtml(post.url)}" aria-label="Read ${escapeHtml(post.title)}">
+                <a class="blog-card-media" href="${escapeHtml(post.url)}" aria-label="Consultation guide for ${escapeHtml(post.title)}">
                   <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" loading="${index === 0 ? "eager" : "lazy"}" onerror="this.closest('.blog-card-media').classList.add('blog-image-missing'); this.remove();">
                   <span class="blog-image-label">${escapeHtml(post.category)}</span>
                 </a>
                 <div class="blog-card-body">
-                  <div class="blog-meta"><span>${escapeHtml(post.category)}</span><small>${escapeHtml(post.time)}</small></div>
+                  <div class="blog-meta"><span>${escapeHtml(post.category)}</span></div>
                   <h2>${escapeHtml(post.title)}</h2>
                   <p>${escapeHtml(post.text)}</p>
-                  <a class="blog-read-link" href="${escapeHtml(post.url)}">Read more</a>
+                  <a class="blog-read-link" href="${escapeHtml(post.url)}">View consultation guide</a>
                 </div>
               </article>
             `).join("")}
@@ -716,7 +706,7 @@
           <div class="contact-standard-intro">
             <div>
               <p class="eyebrow">Contact Dermis</p>
-              <h1>Visit Dermis Aesthetics</h1>
+              <h1>Visit Dermis Aesthetics</h1><p class="booking-help">Call or WhatsApp to request a time. Please wait for the clinic to confirm before travelling.</p>
             </div>
           </div>
 
@@ -744,7 +734,7 @@
               </div>
 
               <div class="contact-actions">
-                <a class="button primary call-button" href="${data.clinic.phoneUrl}">Enquire Now</a>
+                <a class="button primary call-button" href="${data.clinic.phoneUrl}">Call the clinic</a>
                 <a class="button secondary whatsapp-button" href="${data.clinic.whatsappUrl}" target="_blank" rel="noopener">${whatsappIcon()} WhatsApp</a>
               </div>
             </article>
@@ -787,7 +777,7 @@
     return html`<main class="care-page"><section class="section page-hero">
       <p><a href="treatments.html">Treatments</a> / ${escapeHtml(item.eyebrow)}</p>
       <h1>${escapeHtml(item.title.replace(/\.$/, ""))} in Chemmad</h1><p>${escapeHtml(item.intro)}</p>
-      <div class="actions">${button("Arrange a consultation", "contact.html")}${button("Call the clinic",data.clinic.phoneUrl,"secondary")}</div>
+      <div class="actions">${button("Contact the clinic", "contact.html")}${button("Call the clinic",data.clinic.phoneUrl,"secondary")}</div>
     </section><div class="care-grid">
       <section><h2>Your consultation</h2><p>${escapeHtml(item.focus)}</p>
       </section>
@@ -809,6 +799,20 @@
   Object.entries(data.servicePages).forEach(([key,item]) => { pages[key] = () => servicePage(item); });
 
   root.innerHTML = renderHeader() + (pages[page] || pages.home)() + renderFooter() + renderWhatsAppChatbox();
+  // Keep the mobile actions in the page flow, clear of headings and forms.
+  const contactBar = document.querySelector(".mobile-contact");
+  if (contactBar) {
+    const hero = document.querySelector(".hero-full-cover");
+    if (hero) hero.append(contactBar);
+    else document.querySelector("main")?.after(contactBar);
+    const menu = document.querySelector("#mobile-menu");
+    if (menu) {
+      const actions = contactBar.cloneNode(true);
+      actions.classList.add("menu-actions");
+      actions.setAttribute("aria-label", "Quick contact");
+      menu.after(actions);
+    }
+  }
   // Only measure contact intent after opt-in. Avoid sending treatment paths or link targets.
   const measurementId = "G-Z2DYK5HZST";
   const consentKey = "dermis-contact-analytics";
@@ -882,6 +886,12 @@
     else if (/whatsapp\.com|wa\.me/.test(href)) window.dermisTrack("whatsapp_click", "whatsapp_link");
     else if (/google\.com\/maps|maps\.google\.com/.test(href)) window.dermisTrack("directions_click", "map_link");
   });
+  document.querySelectorAll(".blog-card, .instagram-featured-card, .treatment-video-card").forEach(card => {
+    card.addEventListener("click", e => {
+      if (e.target.closest("a, button, video, input") || window.getSelection()?.toString()) return;
+      card.querySelector("a[href]")?.click();
+    });
+  });
   const revealTargets = document.querySelectorAll([
     "main .page-hero h1",
     "main .page-hero p",
@@ -948,6 +958,12 @@
   if (showcaseImage) {
     showcaseImage.style.removeProperty("--showcase-zoom");
   }
+  const siteHeader = document.querySelector(".site-header");
+  if (siteHeader && page === "home") {
+    const updateHeader = () => siteHeader.classList.toggle("past-intro", window.scrollY > 64);
+    window.addEventListener("scroll", updateHeader, {passive:true});
+    updateHeader();
+  }
   const menuToggle = document.querySelector(".menu-toggle");
   const headerRight = document.querySelector(".header-right");
   if (menuToggle && headerRight) {
@@ -957,6 +973,21 @@
     });
   }
 
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (headerRight?.classList.contains("is-open")) {
+      headerRight.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.focus();
+    }
+    document.querySelector(".whatsapp-popup.is-visible .whatsapp-popup-close")?.click();
+  });
+  document.addEventListener("click", event => {
+    if (headerRight?.classList.contains("is-open") && !event.target.closest(".menu-toggle, .header-right")) {
+      headerRight.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+  });
   const heroVideo = document.querySelector(".hero-video");
   if (heroVideo) {
     const canUseHeroVideo = !navigator.connection?.saveData && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1049,13 +1080,7 @@
   }
   whatsappPopupInput?.addEventListener("input", updateWhatsappMessage);
   updateWhatsappMessage();
-  whatsappPopupButton?.addEventListener("click", (event) => {
-    updateWhatsappMessage();
-    const targetUrl = whatsappPopupButton.getAttribute("href");
-    if (!targetUrl) return;
-    event.preventDefault();
-    window.open(targetUrl, "_blank", "noopener");
-  });
+  whatsappPopupButton?.addEventListener("click", updateWhatsappMessage);
   const formspreeForms = document.querySelectorAll(".formspree-form");
   formspreeForms.forEach((form) => {
     form.addEventListener("submit", async (event) => {
@@ -1068,25 +1093,26 @@
         button.textContent = "Sending...";
       }
       if (status) {
-        status.textContent = "";
+        status.textContent = "Sending your request…";
         status.className = "form-status";
       }
       try {
         const response = await fetch(form.action, {
           method: "POST",
           body: new FormData(form),
+          signal: window.AbortSignal?.timeout?.(20000),
           headers: { Accept: "application/json" }
         });
         if (!response.ok) throw new Error("Form submission failed");
         window.dermisTrack?.("enquiry_sent", "email_form");
         form.reset();
         if (status) {
-          status.textContent = "Thank you. Your enquiry has been sent to Dermis Aesthetics.";
+          status.textContent = "Callback requested. Please wait for the clinic to confirm any appointment.";
           status.classList.add("is-success");
         }
       } catch (error) {
         if (status) {
-          status.textContent = "Sorry, the message could not be sent. Please try WhatsApp or call us.";
+          status.textContent = "We could not confirm delivery. Please call 81138 60971 or use WhatsApp.";
           status.classList.add("is-error");
         }
       } finally {
